@@ -27,6 +27,23 @@ NekoBox for Android 的 Android 客户端，界面与上游一致，内核跟进
 > ⚠️ 签名说明：本项目的签名密钥与上游 NekoBox 官方版**不同**。若已安装官方版，需要先卸载
 > （或换用不同包名的克隆）才能安装；卸载会清除应用内配置，请先导出配置备份。
 
+## 签名与校验
+
+发布包使用 Nbox-XD 自有密钥签名（`CN=Nbox-XD`），证书 SHA-256：
+
+```
+11:AA:B6:F7:D3:A8:2D:C8:85:59:E9:A4:8C:65:89:2D:23:BF:82:CE:AF:EB:71:7D:03:CC:6A:5B:94:F8:21:B8
+```
+
+校验方式：
+
+```bash
+apksigner verify --print-certs Nbox-XD-1.5.0-arm64-v8a.apk
+keytool -printcert -jarfile Nbox-XD-1.5.0-arm64-v8a.apk
+```
+
+私钥不存放在仓库中，CI 通过仓库 Secret（`KEYSTORE_BASE64` / `KEYSTORE_PASS` / `ALIAS_NAME` / `ALIAS_PASS`）还原后签名。
+
 ## 构建
 
 依赖：JDK 17、Android SDK（compileSdk 35）、NDK `25.0.8775105`、Go 1.25+。
