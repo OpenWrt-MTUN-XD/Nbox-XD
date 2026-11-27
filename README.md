@@ -1,101 +1,53 @@
-# NekoBox for Android
+# Nbox-XD
 
-[![API](https://img.shields.io/badge/API-21%2B-brightgreen.svg?style=flat)](https://android-arsenal.com/api?level=21)
-[![Releases](https://img.shields.io/github/v/release/MatsuriDayo/NekoBoxForAndroid)](https://github.com/MatsuriDayo/NekoBoxForAndroid/releases)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-orange.svg)](https://www.gnu.org/licenses/gpl-3.0)
+> 基于 [MatsuriDayo/NekoBoxForAndroid](https://github.com/MatsuriDayo/NekoBoxForAndroid)（GPLv3）的长期维护分支，
+> 与上游的差异见 [NOTICE](./NOTICE)。**单内核**：只使用 sing-box。
 
-sing-box / universal proxy toolchain for Android.
+NekoBox for Android 的 Android 客户端，界面与上游一致，内核跟进上游稳定版。
 
-一款使用 sing-box 的 Android 通用代理软件.
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+[![sing-box](https://img.shields.io/badge/sing--box-v1.14.5-blue)](https://github.com/SagerNet/sing-box)
 
-## 下载 / Downloads
+## 与上游的差异
 
-[![GitHub All Releases](https://img.shields.io/github/downloads/Matsuridayo/NekoBoxForAndroid/total?label=downloads-total&logo=github&style=flat-square)](https://github.com/Matsuridayo/NekoBoxForAndroid/releases)
+- 内核：由 `MatsuriDayo/sing-box` 1.12.19-neko-1 升级为 **上游 SagerNet/sing-box v1.14.5**，
+  客户端侧改动以补丁形式公开在 [`patches/`](./patches)，构建时可复现
+- 构建：CI 按固定 tag 克隆上游内核并打补丁，四架构 APK 自动构建
+- 发版：打 `v*` tag 自动构建并发布 Release
+- 包名保持 `moe.nb4a`，应用显示名为 `Nbox-XD`
 
-[GitHub Releases 下载](https://github.com/Matsuridayo/NekoBoxForAndroid/releases)
+## 安装
 
-**Google Play 版本自 2024 年 5 月起已被第三方控制，为非开源版本，请不要下载。**
+从 [Releases](https://github.com/OpenWrt-MTUN-XD/Nbox-XD/releases/latest) 下载对应架构的 APK：
 
-**The Google Play version has been controlled by a third party since May 2024 and is a non-open
-source version. Please do not download it.**
+- 绝大多数手机：`Nbox-XD-<版本>-arm64-v8a.apk`
+- 老旧 32 位设备：`Nbox-XD-<版本>-armeabi-v7a.apk`
+- 模拟器：`x86` / `x86_64`
 
-## 更新日志 & Telegram 发布频道 / Changelog & Telegram Channel
+> ⚠️ 签名说明：本项目的签名密钥与上游 NekoBox 官方版**不同**。若已安装官方版，需要先卸载
+> （或换用不同包名的克隆）才能安装；卸载会清除应用内配置，请先导出配置备份。
 
-https://t.me/Matsuridayo
+## 构建
 
-## 项目主页 & 文档 / Homepage & Documents
+依赖：JDK 17、Android SDK（compileSdk 35）、NDK `25.0.8775105`、Go 1.25+。
 
-https://matsuridayo.github.io
+```bash
+# 目录结构要求：Nbox-XD 与 sing-box、libneko 同级
+git clone https://github.com/OpenWrt-MTUN-XD/Nbox-XD
+git clone --depth 1 --branch v1.14.5 https://github.com/SagerNet/sing-box
+git clone https://github.com/MatsuriDayo/libneko && git -C libneko checkout 1c47a3af
 
-## 支持的代理协议 / Supported Proxy Protocols
+git -C sing-box apply ../Nbox-XD/patches/sing-box-neko.patch
+cd Nbox-XD && ./run lib core       # 生成 app/libs/libcore.aar
+./gradlew app:assembleOssRelease   # 产物在 app/build/outputs/apk/oss/release/
+```
 
-* SOCKS (4/4a/5)
-* HTTP(S)
-* SSH
-* Shadowsocks
-* VMess
-* Trojan
-* VLESS
-* AnyTLS
-* ShadowTLS
-* TUIC
-* Hysteria 1/2
-* WireGuard
-* Trojan-Go (trojan-go-plugin)
-* NaïveProxy (naive-plugin)
-* Mieru (mieru-plugin)
+或直接 `git push` 触发 GitHub Actions。
 
-请到[这里](https://matsuridayo.github.io/nb4a-plugin/)下载插件以获得完整的代理支持.
+## 讨论
 
-Please visit [here](https://matsuridayo.github.io/nb4a-plugin/) to download plugins for full proxy
-supports.
+Telegram 群组：<https://t.me/+Kdxyw8yLTz85ODg5>
 
-## 支持的订阅格式 / Supported Subscription Format
+## License
 
-* 一些广泛使用的格式 (如 Shadowsocks, ClashMeta 和 v2rayN)
-* sing-box 出站
-
-仅支持解析出站，即节点。分流规则等信息会被忽略。
-
-* Some widely used formats (like Shadowsocks, ClashMeta and v2rayN)
-* sing-box outbound
-
-Only resolving outbound, i.e. nodes, is supported. Information such as diversion rules are ignored.
-
-## 捐助 / Donate
-
-<details>
-
-如果这个项目对您有帮助, 可以通过捐赠的方式帮助我们维持这个项目.
-
-捐赠满等额 50 USD 可以在「[捐赠榜](https://mtrdnt.pages.dev/donation_list)」显示头像, 如果您未被添加到这里,
-欢迎联系我们补充.
-
-Donations of 50 USD or more can display your avatar on
-the [Donation List](https://mtrdnt.pages.dev/donation_list). If you are not added here, please
-contact us to add it.
-
-USDT TRC20
-
-`TRhnA7SXE5Sap5gSG3ijxRmdYFiD4KRhPs`
-
-XMR
-
-`49bwESYQjoRL3xmvTcjZKHEKaiGywjLYVQJMUv79bXonGiyDCs8AzE3KiGW2ytTybBCpWJUvov8SjZZEGg66a4e59GXa6k5`
-
-</details>
-
-## Credits
-
-Core:
-
-- [SagerNet/sing-box](https://github.com/SagerNet/sing-box)
-
-Android GUI:
-
-- [shadowsocks/shadowsocks-android](https://github.com/shadowsocks/shadowsocks-android)
-- [SagerNet/SagerNet](https://github.com/SagerNet/SagerNet)
-
-Web Dashboard:
-
-- [Yacd-meta](https://github.com/MetaCubeX/Yacd-meta)
+GPL-3.0，上游版权归 NekoBox / sing-box 作者所有，详见 [LICENSE](./LICENSE) 与 [NOTICE](./NOTICE)。

@@ -1,0 +1,35 @@
+NOTICE
+======
+
+Nbox-XD 是基于 **MatsuriDayo/NekoBoxForAndroid** 的修改版（fork），由 OpenWrt-MTUN-XD 组织维护。
+
+上游项目
+--------
+- NekoBox for Android（Android 客户端主体）
+  - 上游仓库：https://github.com/MatsuriDayo/NekoBoxForAndroid
+  - 上游版本：1.4.2（2026-02-09，上游已归档）
+  - 上游许可：GNU General Public License v3.0（GPLv3）
+- sing-box（代理内核）
+  - 上游仓库：https://github.com/SagerNet/sing-box
+  - 使用方式：**直接使用上游固定 tag v1.14.5**，构建时打上本仓库
+    `patches/sing-box-neko.patch`；本组织不再维护、也不再发布名为 sing-box 的 fork 仓库
+  - 上游许可：GNU General Public License v3.0 or later
+    Copyright (C) 2022 by nekohasekai <contact-sagernet@sekai.icu>
+  - 上游 LICENSE 附加名称限制：未经事先同意，衍生作品不得使用 sing-box 名称或暗示与之关联
+- libneko
+  - 上游仓库：https://github.com/MatsuriDayo/libneko
+  - 固定提交：1c47a3af71990a7b2192e03292b4d246c308ef0b
+- 规则数据：sing-geoip / sing-geosite（SagerNet），构建时下载
+
+本项目的修改
+------------
+1. 内核升级：`MatsuriDayo/sing-box` 1.12.19-neko-1 → 上游 v1.14.5，
+   libcore 适配 1.14 的 API（`adapter.PlatformInterface`、`adapter.DNSTransport`
+   新增的 `ExchangeAsync`、移除的 `common/conntrack` 等）。
+2. 品牌：应用显示名改为 `Nbox-XD`；包名保持 `moe.nb4a`。
+3. 构建：CI 按固定 tag 拉取内核并打补丁，四架构 APK 自动构建与发版。
+
+派系关系
+--------
+本仓库保留上游 git 历史（一次 fork 导入），后续修改均为独立提交。
+上游已归档，本项目不承诺与上游保持同步，仅跟进 sing-box 上游稳定版本。
