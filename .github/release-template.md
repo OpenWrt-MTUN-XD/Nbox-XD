@@ -21,5 +21,5 @@ NekoBox for Android 的长期维护分支：界面沿用上游，内核跟随 si
 
 ### 内核
 
-sing-box **v1.14.5**（上游固定 tag），客户端所需改动以补丁形式公开于
+sing-box **v1.14.6**（上游固定 tag），客户端所需改动以补丁形式公开于
 [`patches/sing-box-neko.patch`](https://github.com/OpenWrt-MTUN-XD/Nbox-XD/blob/main/patches/sing-box-neko.patch)。

@@ -6,11 +6,11 @@
 NekoBox for Android 的 Android 客户端，界面与上游一致，内核跟进上游稳定版。
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
-[![sing-box](https://img.shields.io/badge/sing--box-v1.14.5-blue)](https://github.com/SagerNet/sing-box)
+[![sing-box](https://img.shields.io/badge/sing--box-v1.14.6-blue)](https://github.com/SagerNet/sing-box)
 
 ## 与上游的差异
 
-- 内核：由 `MatsuriDayo/sing-box` 1.12.19-neko-1 升级为 **上游 SagerNet/sing-box v1.14.5**，
+- 内核：由 `MatsuriDayo/sing-box` 1.12.19-neko-1 升级为 **上游 SagerNet/sing-box v1.14.6**，
   客户端侧改动以补丁形式公开在 [`patches/`](./patches)，构建时可复现
 - 构建：CI 按固定 tag 克隆上游内核并打补丁，四架构 APK 自动构建
 - 发版：打 `v*` tag 自动构建并发布 Release
@@ -38,8 +38,8 @@ NekoBox for Android 的 Android 客户端，界面与上游一致，内核跟进
 校验方式：
 
 ```bash
-apksigner verify --print-certs Nbox-XD-1.5.0-arm64-v8a.apk
-keytool -printcert -jarfile Nbox-XD-1.5.0-arm64-v8a.apk
+apksigner verify --print-certs Nbox-XD-1.5.1-arm64-v8a.apk
+keytool -printcert -jarfile Nbox-XD-1.5.1-arm64-v8a.apk
 ```
 
 私钥不存放在仓库中，CI 通过仓库 Secret（`KEYSTORE_BASE64` / `KEYSTORE_PASS` / `ALIAS_NAME` / `ALIAS_PASS`）还原后签名。
@@ -51,7 +51,7 @@ keytool -printcert -jarfile Nbox-XD-1.5.0-arm64-v8a.apk
 ```bash
 # 目录结构要求：Nbox-XD 与 sing-box、libneko 同级
 git clone https://github.com/OpenWrt-MTUN-XD/Nbox-XD
-git clone --depth 1 --branch v1.14.5 https://github.com/SagerNet/sing-box
+git clone --depth 1 --branch v1.14.6 https://github.com/SagerNet/sing-box
 git clone https://github.com/MatsuriDayo/libneko && git -C libneko checkout 1c47a3af
 
 git -C sing-box apply ../Nbox-XD/patches/sing-box-neko.patch
