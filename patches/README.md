@@ -4,7 +4,7 @@
 
 | 文件 | 基线 | 说明 |
 | --- | --- | --- |
-| `sing-box-neko.patch` | `SagerNet/sing-box` **v1.14.6** | NekoBox 客户端所需的接口：`boxapi`（V2Ray 统计/控制 API）、`nekoutils`（geoip/geosite、selector 回调）、`dialer.DoNotSelectInterface`、VLESS mux flow 处理等 |
+| `sing-box-neko.patch` | `SagerNet/sing-box` **v1.14.7** | NekoBox 客户端所需的接口：`boxapi`（V2Ray 统计/控制 API）、`nekoutils`（geoip/geosite、selector 回调）、`dialer.DoNotSelectInterface`、VLESS mux flow 处理等 |
 
 ## 约定
 
